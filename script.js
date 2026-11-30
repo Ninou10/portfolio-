@@ -75,19 +75,71 @@ const spy = new IntersectionObserver(entries => {
 sections.forEach(s => spy.observe(s));
 
 // ---------- project filter ----------
+const projectList = document.querySelector('.project-list');
+const projects = [...document.querySelectorAll('.project')];
 document.querySelectorAll('.filter').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     const f = btn.dataset.filter;
-    document.querySelectorAll('.project, .wip').forEach(card => {
-      card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f);
-    });
+    projects.forEach(card => card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f));
+    measure3d(); update3d();
   });
 });
 
-// ---------- reveal on scroll ----------
-const revealTargets = document.querySelectorAll('section h2, .goal, .skill-box, .project, .wip, .cert, .timeline li, .stat');
+// ---------- 3D scroll effect on project cards ----------
+// Cards lie back as they rise from the bottom of the screen, sit flat in the
+// middle, and fold forward as they leave at the top. Side columns fan outward.
+// Positions come from offsetTop/offsetLeft (they ignore transforms), so the
+// effect never feeds back into its own measurements.
+let layout = [];
+function docOffset(el){
+  let top = 0, left = 0;
+  for (let n = el; n; n = n.offsetParent){ top += n.offsetTop; left += n.offsetLeft; }
+  return {top, left};
+}
+function measure3d(){
+  const list = docOffset(projectList);
+  const listMid = list.left + projectList.offsetWidth / 2;
+  layout = projects.filter(c => !c.classList.contains('hidden')).map(c => {
+    const o = docOffset(c);
+    const mid = o.left + c.offsetWidth / 2;
+    const side = Math.abs(mid - listMid) < 20 ? 0 : Math.sign(mid - listMid);
+    return {el: c, top: o.top, h: c.offsetHeight, side};
+  });
+}
+let ticking = false;
+function update3d(){
+  ticking = false;
+  const vh = window.innerHeight, sy = window.scrollY;
+  const small = window.innerWidth < 640;
+  const maxX = small ? 18 : 26, maxY = small ? 0 : 10, maxZ = small ? 80 : 160;
+  for (const {el, top, h, side} of layout){
+    const center = top + h / 2 - sy;
+    if (center < -h || center > vh + h){ continue; }
+    // p: -1 (card above viewport centre) … 0 (centred) … +1 (card below)
+    let p = (center - vh / 2) / (vh / 2 + h / 2);
+    p = Math.max(-1, Math.min(1, p));
+    // flat zone in the middle, then ease into the tilt
+    const a = Math.max(0, Math.abs(p) - 0.2) / 0.8;
+    const e = Math.sign(p) * a * a;
+    el.style.setProperty('--rx', (e * maxX).toFixed(2) + 'deg');
+    el.style.setProperty('--ry', (side * Math.abs(e) * maxY).toFixed(2) + 'deg');
+    el.style.setProperty('--tz', (-Math.abs(e) * maxZ).toFixed(1) + 'px');
+    el.style.opacity = (1 - a * 0.55).toFixed(3);
+  }
+}
+function request3d(){ if (!ticking){ ticking = true; requestAnimationFrame(update3d); } }
+if (!reduceMotion){
+  measure3d(); update3d();
+  window.addEventListener('scroll', request3d, {passive: true});
+  window.addEventListener('resize', () => { measure3d(); request3d(); });
+  window.addEventListener('load', () => { measure3d(); request3d(); }); // after web fonts settle
+  new ResizeObserver(() => { measure3d(); request3d(); }).observe(projectList);
+}
+
+// ---------- reveal on scroll (everything except project cards) ----------
+const revealTargets = document.querySelectorAll('section h2, .skill-row, .cert, .timeline > li, .stat, .profile-col');
 const revealer = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting){ e.target.classList.add('visible'); revealer.unobserve(e.target); }
