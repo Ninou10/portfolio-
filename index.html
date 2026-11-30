@@ -3,141 +3,374 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alex Rivera — AI/ML Student</title>
+<title>Anis Menguellat — AI Engineering & Data Science Student</title>
+<meta name="description" content="Portfolio of Anis Menguellat, AI Engineering & Data Science student at ENSIA (Algiers). Machine learning, NLP, optimization and data science projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<canvas id="net-bg" aria-hidden="true"></canvas>
+
+<header id="top">
+  <nav>
+    <a href="#about" class="logo"><span class="logo-mark">AM</span> Anis Menguellat</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact" class="btn-small">Contact</a>
+    </div>
+  </nav>
+</header>
 
 <main>
 
+  <!-- ================= HERO ================= -->
   <section class="hero" id="about">
+    <p class="eyebrow">Hello, I'm</p>
     <h1>Anis Menguellat</h1>
-    <p class="role">AI Student</p>
-    <p class="bio">I’m an AI and Data Science student at ENSIA . Passionate about turning data and ideas into practical solutions. I enjoy exploring Machine Learning, Artificial Intelligence, Data Analysis, and Web Development, while continuously building my technical skills through projects and hands-on experimentation..</p>
-    
-    <div class="edu-box">
-      <h3>Graduate Institute of Technology</h3>
-      <ul>
-        <li>Bachelor degree in mathematic series 2024: 18.00 </li>
-        <li>Actually 3rd year at ENSIA</li>
-      </ul>
+    <p class="role">AI Engineering &amp; Data Science Student · ENSIA, Algiers</p>
+    <p class="bio">
+      I'm a 3rd-year student at the <strong>National School of Artificial Intelligence (ENSIA)</strong>, currently in the
+      first year of the engineering cycle after two validated preparatory years, where I ranked
+      <strong>Category A (top 10% of ~300 students)</strong> in my second year. I like linking solid mathematical and statistical
+      foundations to practical AI systems. My main interests are machine learning, deep learning, and natural language processing,
+      from Transformers to LLMs, RAG and AI agents.
+    </p>
+
+    <div class="cta-row">
+      <a href="#projects" class="btn">View my projects</a>
     </div>
 
-    <div class="edu-box">
-  <h3>Languages Spoken</h3>
-     <p>English , French, Arabic, Kabyle </p>
-   </div>
-   
     <div class="links">
-      <a href="https://github.com/Ninou10" target="_blank">GitHub</a>
-      <a href="#">LinkedIn</a>
+      <a href="https://github.com/Ninou10" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/anis-menguellat" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://zindi.world/users/Anis_mnglt" target="_blank" rel="noopener">Zindi</a>
+      <a href="mailto:anis.menguellat.pro@gmail.com">Email</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-num">18/20</span><span class="stat-label">Baccalaureate (Maths 20/20)</span></div>
+      <div class="stat"><span class="stat-num">Top 10%</span><span class="stat-label">Rank A, 2nd prep year</span></div>
+      <div class="stat"><span class="stat-num">2nd</span><span class="stat-label">Place at an anomaly-detection hackathon</span></div>
     </div>
   </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skill-grid">
-      <div class="skill-box">
-        <h3>Machine Learning/ Deep Learning</h3>
-        <p>PyTorch, TensorFlow, scikit-learn, NumPy, Pandas, </p>
-      </div>
 
-      <div class="skill-box">
-         <h3>Mathematics & Statistics</h3>
-         <p>Probability, Inferential Statistics, Linear Algebra, Calculus, Statistical Analysis</p>        
-      </div>
 
-      <div class="skill-box">
-        <h3>Languages</h3>
-        <p>Python, C++, C, SQL, Java</p>
-      </div>
-
-      <div class="skill-box">
-        <h3>Tools</h3>
-        <p>Docker, linux, Git/Github, Arduino IDE, VScode, n8n workflow </p>
-      </div>
-
-      <div class="skill-box">
-        <h3>Web Development/Database</h3>
-        <p>HTML, CSS, JavaScript, MySQL, MongoDB, Php, REST APIs, Oracle Database</p>
-      </div> 
-      
-      <div class="skill-box">
-        <h3>Data Structures & Algorithms / AI algorithms</h3>
-      <p>A*,djikstra, Greedy Best-First Search, Games, Tabu, SA, GA ,</p>
-      </div> 
-
-    </div>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="project-list">
-
-      <a class="project" href="#" target="_blank">
-    <h3>AI-Powered Nurse Scheduling System (Group Project)</h3>
-    <p>-An AI-driven optimization system that automates complex hospital shift planning while balancing legal rest limits, operational ward coverage, and staff preferences.</p>
-        <p>-Tools used : Python , Tabu Search, Simulated Annealing, A* Search and Constraint Satisfaction Problems (CSP).</p>
-  </a>
-
-      <a class="project" href="https://ninou10.github.io/linkedin-queens-solver/" target="_blank">
-        <h3>AI Solver for LinkedIn "Queens" Game</h3>
-        <p>-An automated solver that models the territory and adjacency constraints of LinkedIn's daily Queens puzzle to compute valid board solutions instantly.</p>
-        <p>-Tools used : Python, Backtracking, Constraint Propagation, and State-Space Search Algorithms.</p>
-      </a>
-
-      <a class="project" href="https://ensia-ai.github.io/STX/frontend/pages/landing.html" target="_blank">
-        <h3>Driving School (Auto-École) Management Platform (Group Project)</h3>
-        <p>-A full-stack web portal built to digitize driving school administration, student driving-hour tracking, instructor schedules, and exam workflows.</p>
-        <p>-Tools used : HTML, CSS, JavaScript, PHP, MySQL.</p>
-      </a>
-
-      <a class="project" href="https://ninou10.github.io/QRGenerator/" target="_blank">
-        <h3>Dynamic URL QR Code Generator</h3>
-        <p>-A client-side web utility that transforms URLs and text inputs into instantly downloadable, high-resolution QR codes with zero server latency.</p>
-        <p>-Tools used : HTML, CSS, Python, vite, client-side data encoding algorithms.</p>
-      </a>
-
-      <a class="project" href="#" target="_blank">
-        <h3>Automated AI Order & Workflow Agent</h3>
-        <p>-An autonomous processing pipeline that parses unstructured customer order messages into validated data, automatically logging records into a Google Sheets database and dispatching email confirmations.</p>
-        <p>-Tools used : n8n, AI Information Extractor, Google Sheets API, Gmail OAuth2 API, Webhooks, and JSON data mapping.</p>
-      </a>
-
-    </div>
-  </section>
-
-  <section id="timeline">
-    <h2>Timeline</h2>
+  <!-- ================= EDUCATION ================= -->
+  <section id="education">
+    <h2><span class="num">02</span> Education</h2>
     <ul class="timeline">
       <li>
-        <span class="date">2024-2029</span>
-        <strong>Student at ENSIA</strong>
-        <p>Currently pursuing a Bachelor's degree in AI and Data Science.</p>
+        <span class="date">2024 — Present</span>
+        <strong>National School of Artificial Intelligence (ENSIA), Algiers</strong>
+        <p class="sub">AI Engineering &amp; Data Science: 2 preparatory years + 3 engineering years · taught in English</p>
+        <p>Currently in the 1st year of the engineering cycle (3rd year of studies). The coursework covers mathematics, algorithms,
+          databases, operating systems, computer architecture, networks, operations research and AI.</p>
+        <div class="grade-table">
+          <div class="grade-row">
+            <span>2nd preparatory year (2025–2026)</span>
+            <span class="grade">14.31/20</span>
+            <span class="badge badge-strong">Rank A · top 10%</span>
+          </div>
+          <div class="grade-row">
+            <span>1st preparatory year (2024–2025)</span>
+            <span class="grade">14.46/20</span>
+            <span class="badge">Rank B · top 10–35%</span>
+          </div>
+          
+        </div>
       </li>
       <li>
-        <span class="date">2024</span>
-        <strong>Bacalaureat</strong>
-        <p>grade: 18.00</p>
+        <span class="date">2021 — 2024</span>
+        <strong>Lycée Abane Ramdane, Tizi Ouzou</strong>
+        <p class="sub">Baccalaureate, Mathematics stream</p>
+        <p>Graduated with honours <em>Mention Excellent</em>: <strong>18.00/20</strong> overall and <strong>20/20 in Mathematics</strong>.</p>
       </li>
     </ul>
   </section>
 
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <h2><span class="num">03</span> Skills</h2>
+    <div class="skill-grid">
+      <div class="skill-box">
+        <h3>Machine Learning &amp; Deep Learning</h3>
+        <p>Supervised learning, ensemble learning, feature engineering, cross-validation, hyperparameter tuning, stacking &amp; blending, NLP, data mining.</p>
+        <div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span><span>LightGBM</span><span>XGBoost</span><span>CatBoost</span></div>
+      </div>
+      <div class="skill-box">
+        <h3>Data Science</h3>
+        <p>Data cleaning and preprocessing, exploratory analysis, dimensionality reduction (PCA), visualisation.</p>
+        <div class="tags"><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span></div>
+      </div>
+      <div class="skill-box">
+        <h3>Mathematics &amp; Statistics</h3>
+        <p>Linear algebra, calculus and analysis, probability, inferential statistics, information theory (entropy, information gain).</p>
+        <div class="tags"><span>Linear Algebra</span><span>Probability</span><span>Statistics</span><span>Analysis</span></div>
+      </div>
+      <div class="skill-box">
+        <h3>Optimization &amp; AI Algorithms</h3>
+        <p>Search, metaheuristics, constraint satisfaction and operations research (linear programming, simplex, sensitivity analysis).</p>
+        <div class="tags"><span>A*</span><span>Dijkstra</span><span>Greedy BFS</span><span>Tabu Search</span><span>Simulated Annealing</span><span>Genetic Algorithms</span><span>CSP</span><span>Game Search</span></div>
+      </div>
+      <div class="skill-box">
+        <h3>Programming Languages</h3>
+        <p>Algorithms and data structures, object-oriented programming.</p>
+        <div class="tags"><span>Python</span><span>C++</span><span>C</span><span>Java</span><span>SQL</span><span>Dart</span></div>
+      </div>
+      <div class="skill-box">
+        <h3>Web, Mobile &amp; Databases</h3>
+        <p>Full-stack web applications, REST APIs, Python backends and cross-platform mobile apps.</p>
+        <div class="tags"><span>HTML/CSS/JS</span><span>PHP</span><span>Flask</span><span>Flutter</span><span>MySQL</span><span>MongoDB</span><span>Oracle</span><span>REST APIs</span></div>
+      </div>
+      <div class="skill-box">
+        <h3>Tools &amp; Automation</h3>
+        <p>Version control, containers, development environments and no-code AI workflows.</p>
+        <div class="tags"><span>Git/GitHub</span><span>Docker</span><span>Linux</span><span>VS Code</span><span>LaTeX</span><span>n8n</span></div>
+      </div>
+      <div class="skill-box">
+        <h3>Systems &amp; Hardware</h3>
+        <p>Computer architecture, operating systems, digital systems, networks (routing, IP addressing, ARP).</p>
+        <div class="tags"><span>Arduino</span><span>Raspberry Pi</span><span>OS</span><span>Networks</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <h2><span class="num">04</span> Projects</h2>
+
+    <div class="filter-row" role="tablist">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="ml">ML &amp; Data</button>
+      <button class="filter" data-filter="opt">Optimization</button>
+      <button class="filter" data-filter="web">Web &amp; Automation</button>
+    </div>
+
+    <div class="project-list">
+
+      <article class="project featured" data-cat="ml">
+              <a class="project" data-cat="opt" href="https://github.com/Ninou10/technocraft" target="_blank" rel="noopener">
+
+        <div class="project-head">
+          <span class="project-badge award">🏆 Hackathon: 2nd place</span>
+        </div>
+        <h3>Transaction Anomaly Detection</h3>
+        <p>We built a system that flags unusual activity in each merchant's SATIM payments: transaction surges and drops, rising decline rates, amount spikes and network outages. Only 31 anomaly days were labelled, so I wrote a synthetic-injection pipeline that clones real merchants and plants controlled anomalies, turning 24K real transactions into a 177K-row labelled training set without changing the official data.
+On top of the detection, we added four features for the operators:</p>
+        <ul>
+          <li>Incident Queue: merges related alerts into a short ranked list, so an outage across 15 merchants shows up as one incident instead of 15. Each incident names who should act, the first action to take, and whether it's recovering.</li>
+          <li>Network Root Cause: detects when many merchants fail at once, points to the shared cause, such as the e-commerce channel or an acquiring bank, and writes a short brief for the bank.</li>
+        <li>Ask the Dashboard: an on-premise question box in French, English or Darija. It answers only from the platform's computed data, cites its evidence and refuses out-of-scope questions.</li>
+        <li>- Look Ahead: a 7-day forecast of each merchant's expected activity, so operators can see a deviation coming </li>
+      </ul>
+        <div class="tags"><span>Python</span><span>Anomaly Detection</span><span>scikit-learn</span><span>Teamwork</span></div>
+        </a>
+      </article>
+
+      <article class="project featured" data-cat="ml">
+        <div class="project-head"><span class="project-badge">Machine Learning</span></div>
+        <h3>Mortality Prediction from Climate Data</h3>
+        <p>A predictive model that estimates mortality from climate variables.</p>
+        <ul>
+          <li>Preprocessing, feature engineering and dimensionality reduction with PCA</li>
+          <li>Compared LightGBM, XGBoost, CatBoost and logistic regression</li>
+          <li>Cross-validation, hyperparameter tuning, stacking and blending</li>
+        </ul>
+        <div class="tags"><span>LightGBM</span><span>XGBoost</span><span>CatBoost</span><span>PCA</span><span>Ensembles</span></div>
+      </article>
+
+      <article class="project" data-cat="ml">
+        <div class="project-head"><span class="project-badge">NLP</span></div>
+        <h3>Text Analysis: Natural Language Processing</h3>
+        <p>Preprocessing raw text data, then extracting the relevant information and recurring patterns from it.</p>
+        <ul>
+          <li>Tokenisation, normalisation and cleaning pipeline</li>
+          <li>Pattern and keyword extraction from unstructured text</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>NLP</span><span>Text Mining</span></div>
+      </article>
+
+      <article class="project" data-cat="opt">
+        <div class="project-head"><span class="project-badge">Group project</span></div>
+        <h3>AI-Powered Nurse Scheduling System</h3>
+        <p>An optimization system that automates hospital shift planning. It respects legal rest limits and ward coverage and balances staff preferences.</p>
+        <ul>
+          <li>Modelled the assignment of shifts as a constraint problem (CSP) and with linear programming</li>
+          <li>Solved and improved schedules with Tabu Search, Simulated Annealing and A* Search</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>CSP</span><span>Linear Programming</span><span>Tabu Search</span><span>Simulated Annealing</span></div>
+      </article>
+
+      <a class="project" data-cat="opt" href="https://ninou10.github.io/linkedin-queens-solver/" target="_blank" rel="noopener">
+        <div class="project-head"><span class="project-badge">Live demo ↗</span></div>
+        <h3>AI Solver for LinkedIn "Queens" Puzzle</h3>
+        <p>An automated solver for the daily Queens puzzle. It models the region and adjacency constraints and finds a valid board instantly.</p>
+        <ul>
+          <li>Backtracking search combined with constraint propagation</li>
+          <li>State-space representation of the board and its regions</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>Backtracking</span><span>Constraint Propagation</span></div>
+      </a>
+
+      <a class="project" data-cat="web" href="https://ensia-ai.github.io/STX/frontend/pages/landing.html" target="_blank" rel="noopener">
+        <div class="project-head"><span class="project-badge">Group project · Live ↗</span></div>
+        <h3>Driving School Management Platform</h3>
+        <p>A full-stack web portal that digitises a driving school's administration: student driving hours, instructor schedules and exam workflows.</p>
+        <ul>
+          <li>Relational database design for students, instructors, sessions and exams</li>
+          <li>Role-based pages for administration and students</li>
+        </ul>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span></div>
+      </a>
+
+      <article class="project" data-cat="web">
+        <div class="project-head"><span class="project-badge">Automation</span></div>
+        <h3>Automated AI Order &amp; Workflow Agent</h3>
+        <p>An autonomous pipeline that turns unstructured customer order messages into validated data. It logs each order to Google Sheets and sends an email confirmation.</p>
+        <ul>
+          <li>AI information extractor that maps free text to a structured JSON schema</li>
+          <li>Webhook trigger → Sheets API → Gmail OAuth2, with no manual step</li>
+        </ul>
+        <div class="tags"><span>n8n</span><span>LLM Extraction</span><span>Google Sheets API</span><span>Gmail API</span><span>Webhooks</span></div>
+      </article>
+
+      <a class="project" data-cat="web" href="https://ninou10.github.io/QRGenerator/" target="_blank" rel="noopener">
+        <div class="project-head"><span class="project-badge">Live demo ↗</span></div>
+        <h3>Dynamic URL QR Code Generator</h3>
+        <p>A client-side web tool that turns URLs and text into high-resolution QR codes you can download instantly, with no server round-trip.</p>
+        <div class="tags"><span>JavaScript</span><span>Vite</span><span>HTML/CSS</span></div>
+      </a>
+
+      <article class="project" data-cat="web">
+        <div class="project-head"><span class="project-badge">Coursework</span></div>
+        <h3>Flutter Mobile App </h3>
+        <p>Mobile development coursework at ENSIA: a login app with form validation, an asynchronous loading indicator, login history and local relational storage, connected to a Python Flask news API.</p>
+        <div class="tags"><span>Flutter</span><span>Dart</span><span>sqflite</span><span>Flask</span><span>REST</span></div>
+      </article>
+
+    </div>
+
+    
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <h2><span class="num">05</span> Competitions &amp; Involvement</h2>
+    <ul class="timeline">
+      <li>
+        <span class="date">2026</span>
+        <strong>Zindi: Ai/ML Challenges</strong>
+        <p>A data science competitions and challenges in the field of artificial intelligence and machine learning.</p>
+      </li>
+      <li>
+        <span class="date">Hackathon</span>
+        <strong>Transaction Anomaly Detection: 2nd place</strong>
+        <p>Designed an anomaly detection solution for financial transactions with my team and finished in second place.</p>
+      </li>
+
+      <li>
+        <span class="date">Nov 2024 — May 2025</span>
+        <strong>Member, ETC Club (ENSIA)</strong>
+        <p>Events &amp; Organization cell and web development. Helped organise the club's technical events.</p>
+      </li>
+      <li>
+        <span class="date">Dec 2024</span>
+        <strong>Bitcamp: ETC, ENSIA</strong>
+        <p>Hands-on hardware event on Arduino and Raspberry Pi.</p>
+      </li>
+      <li>
+        <span class="date">Ongoing</span>
+        <strong>Kaggle &amp; competitive programming</strong>
+        <p>Practising model building and comparison (LightGBM, XGBoost, CatBoost, logistic stacking) on Kaggle-style datasets, and solving algorithmic problems.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= CERTIFICATES ================= -->
+  <section id="certificates">
+    <h2><span class="num">06</span> Certificates</h2>
+    <div class="cert-list">
+      <div class="cert">
+        <span class="cert-tag">IBM</span>
+        <h3>Python for Data Science, AI &amp; Development</h3>
+        <p>IBM</p>
+      </div>
+      <div class="cert">
+        <span class="cert-tag">Coursera</span>
+        <h3>Supervised Machine Learning: Regression and Classification</h3>
+        <p>DeepLearning.AI &amp; Stanford Online</p>
+      </div>
+      <div class="cert">
+        <span class="cert-tag">Coursera</span>
+        <h3>Advanced Learning Algorithms</h3>
+        <p>DeepLearning.AI &amp; Stanford Online</p>
+      </div>
+      <div class="cert">
+        <span class="cert-tag">Hackathon</span>
+        <h3>TechnoCraft Hackathon</h3>
+        <p>Certificate of participation</p>
+      </div>
+      <div class="cert">
+        <span class="cert-tag">Bitcamp</span>
+        <h3>Bitcamp Event: Arduino &amp; Raspberry Pi</h3>
+        <p>ETC Club, ENSIA · Dec 2024</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROFILE ================= -->
+  <section id="profile">
+    <h2><span class="num">07</span> Beyond the code</h2>
+    <div class="profile-grid">
+      <div class="skill-box">
+        <h3>Languages</h3>
+        <ul class="lang-list">
+          <li><span>Kabyle</span><span class="level">Native</span></li>
+          <li><span>Arabic</span><span class="level">Native</span></li>
+          <li><span>French</span><span class="level">Fluent</span></li>
+          <li><span>English</span><span class="level">Language of study at ENSIA</span></li>
+        </ul>
+      </div>
+      <div class="skill-box">
+        <h3>Personal qualities</h3>
+        <div class="tags"><span>Analytical mind</span><span>Rigour</span><span>Intellectual curiosity</span><span>Perseverance</span><span>Autonomy</span><span>Teamwork</span><span>Time management</span><span>Problem-solving</span></div>
+      </div>
+      <div class="skill-box">
+        <h3>Interests</h3>
+        <div class="tags"><span>AI &amp; Data Science</span><span>NLP &amp; language models</span><span>Transformers · BERT · LLMs</span><span>RAG &amp; AI agents</span><span>Computer Vision</span><span>Data science competitions</span><span>Competitive programming</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
   <section id="contact">
     <h2>Get in touch</h2>
-    <p>Open to research collaborations, internships, and full-time roles.</p>
+    <p>Open to research collaborations, internships, academic opportunities and team projects in AI and Data Science.</p>
     <div class="btn-row">
-      <a href="mailto:anis.menguellat@ensia.edu.dz" class="btn">Email me : anis.menguellat@ensia.edu.dz</a>
+      <a href="mailto:anis.menguellat.pro@gmail.com" class="btn">anis.menguellat.pro@gmail.com</a>
+      <a href="mailto:anis.menguellat@ensia.edu.dz" class="btn btn-outline">anis.menguellat@ensia.edu.dz</a>
+    </div>
+    <div class="links">
+      <a href="https://github.com/Ninou10" target="_blank" rel="noopener">GitHub @Ninou10</a>
+      <a href="https://linkedin.com/in/anis-menguellat" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="muted">Algiers, Algeria</span>
     </div>
   </section>
 
 </main>
 
-<footer>Anis Menguellat</footer>
+<footer>© <span id="year">2026</span> Anis Menguellat · <a href="#top">Back to top ↑</a></footer>
 
+<script src="script.js"></script>
 </body>
 </html>
