@@ -98,61 +98,46 @@
   <!-- ================= SKILLS ================= -->
   <section id="skills">
     <h2><span class="num">02</span> Skills</h2>
-    <div class="skill-rows">
-      <div class="skill-row">
+    <div class="skill-grid">
+      <div class="skill-box">
         <h3>Machine Learning &amp; Deep Learning</h3>
-        <div>
-          <p>Supervised learning, ensemble learning, feature engineering, cross-validation, hyperparameter tuning, stacking &amp; blending, NLP, data mining.</p>
-          <p class="stack">PyTorch · TensorFlow · Keras · scikit-learn · LightGBM · XGBoost · CatBoost</p>
-        </div>
+        <p>Supervised learning, ensemble learning, feature engineering, cross-validation, hyperparameter tuning, stacking &amp; blending, NLP, data mining.</p>
+        <div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span><span>LightGBM</span><span>XGBoost</span><span>CatBoost</span></div>
       </div>
-      <div class="skill-row">
+      <div class="skill-box">
         <h3>Data Science</h3>
-        <div>
-          <p>Data cleaning and preprocessing, exploratory analysis, dimensionality reduction (PCA), visualisation.</p>
-          <p class="stack">NumPy · Pandas · Matplotlib · Seaborn</p>
-        </div>
+        <p>Data cleaning and preprocessing, exploratory analysis, dimensionality reduction (PCA), visualisation.</p>
+        <div class="tags"><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span></div>
       </div>
-      <div class="skill-row">
+      <div class="skill-box">
         <h3>Mathematics &amp; Statistics</h3>
-        <div>
-          <p>Linear algebra, calculus and analysis, probability, inferential statistics, information theory (entropy, information gain).</p>
-        </div>
+        <p>Linear algebra, calculus and analysis, probability, inferential statistics, information theory (entropy, information gain).</p>
+        <div class="tags"><span>Linear Algebra</span><span>Probability</span><span>Statistics</span><span>Analysis</span></div>
       </div>
-      <div class="skill-row">
+      <div class="skill-box">
         <h3>Optimization &amp; AI Algorithms</h3>
-        <div>
-          <p>Search, metaheuristics, constraint satisfaction and operations research (linear programming, simplex, sensitivity analysis).</p>
-          <p class="stack">A* · Dijkstra · Greedy BFS · Tabu Search · Simulated Annealing · Genetic Algorithms · CSP · Game Search</p>
-        </div>
+        <p>Search, metaheuristics, constraint satisfaction and operations research (linear programming, simplex, sensitivity analysis).</p>
+        <div class="tags"><span>A*</span><span>Dijkstra</span><span>Greedy BFS</span><span>Tabu Search</span><span>Simulated Annealing</span><span>Genetic Algorithms</span><span>CSP</span><span>Game Search</span></div>
       </div>
-      <div class="skill-row">
-        <h3>Programming</h3>
-        <div>
-          <p>Algorithms and data structures, object-oriented programming.</p>
-          <p class="stack">Python · C++ · C · Java · SQL · Dart</p>
-        </div>
+      <div class="skill-box">
+        <h3>Programming Languages</h3>
+        <p>Algorithms and data structures, object-oriented programming.</p>
+        <div class="tags"><span>Python</span><span>C++</span><span>C</span><span>Java</span><span>SQL</span><span>Dart</span></div>
       </div>
-      <div class="skill-row">
+      <div class="skill-box">
         <h3>Web, Mobile &amp; Databases</h3>
-        <div>
-          <p>Full-stack web applications, REST APIs, Python backends and cross-platform mobile apps.</p>
-          <p class="stack">HTML/CSS/JS · PHP · Flask · Flutter · MySQL · MongoDB · Oracle</p>
-        </div>
+        <p>Full-stack web applications, REST APIs, Python backends and cross-platform mobile apps.</p>
+        <div class="tags"><span>HTML/CSS/JS</span><span>PHP</span><span>Flask</span><span>Flutter</span><span>MySQL</span><span>MongoDB</span><span>Oracle</span></div>
       </div>
-      <div class="skill-row">
+      <div class="skill-box">
         <h3>Tools &amp; Automation</h3>
-        <div>
-          <p>Version control, containers, development environments and no-code AI workflows.</p>
-          <p class="stack">Git/GitHub · Docker · Linux · VS Code · LaTeX · n8n</p>
-        </div>
+        <p>Version control, containers, development environments and no-code AI workflows.</p>
+        <div class="tags"><span>Git/GitHub</span><span>Docker</span><span>Linux</span><span>VS Code</span><span>LaTeX</span><span>n8n</span></div>
       </div>
-      <div class="skill-row">
+      <div class="skill-box">
         <h3>Systems &amp; Hardware</h3>
-        <div>
-          <p>Computer architecture, operating systems, digital systems, networks (routing, IP addressing, ARP).</p>
-          <p class="stack">Arduino · Raspberry Pi</p>
-        </div>
+        <p>Computer architecture, operating systems, digital systems, networks (routing, IP addressing, ARP).</p>
+        <div class="tags"><span>Arduino</span><span>Raspberry Pi</span><span>OS</span><span>Networks</span></div>
       </div>
     </div>
   </section>
@@ -170,25 +155,30 @@
 
     <div class="project-list">
 
-      <article class="project featured wide" data-cat="ml">
-        <div class="project-head">
-          <span class="project-badge award">Hackathon · 2nd place</span>
-          <a class="project-link" href="https://github.com/Ninou10/technocraft" target="_blank" rel="noopener">Code ↗</a>
+      <article class="project wide" data-cat="ml">
+        <div class="wide-main">
+          <div class="project-top">
+            <span class="project-cat award">Hackathon · 2nd place</span>
+            <span class="project-num">01</span>
+          </div>
+          <h3>Transaction Anomaly Detection</h3>
+          <p>We built a system that flags unusual activity in each merchant's SATIM payments: transaction surges and drops, rising decline rates, amount spikes and network outages.</p>
+          <p>Only 31 anomaly days were labelled, so I wrote a synthetic-injection pipeline that clones real merchants and plants controlled anomalies, turning <strong>24K real transactions into a 177K-row labelled training set</strong> without changing the official data.</p>
+          <div class="project-foot">
+            <div class="tags"><span>Python</span><span>Anomaly Detection</span><span>scikit-learn</span><span>Teamwork</span></div>
+            <a class="project-btn" href="https://github.com/Ninou10/technocraft" target="_blank" rel="noopener">View code <span>→</span></a>
+          </div>
         </div>
-        <h3>Transaction Anomaly Detection</h3>
-        <p>We built a system that flags unusual activity in each merchant's SATIM payments: transaction surges and drops, rising decline rates, amount spikes and network outages. Only 31 anomaly days were labelled, so I wrote a synthetic-injection pipeline that clones real merchants and plants controlled anomalies, turning 24K real transactions into a 177K-row labelled training set without changing the official data.</p>
-        <p class="lead-in">On top of the detection, we added four features for the operators:</p>
-        <ul>
-          <li><strong>Incident Queue:</strong> merges related alerts into a short ranked list, so an outage across 15 merchants shows up as one incident instead of 15. Each incident names who should act, the first action to take, and whether it's recovering.</li>
-          <li><strong>Network Root Cause:</strong> detects when many merchants fail at once, points to the shared cause, such as the e-commerce channel or an acquiring bank, and writes a short brief for the bank.</li>
-          <li><strong>Ask the Dashboard:</strong> an on-premise question box in French, English or Darija. It answers only from the platform's computed data, cites its evidence and refuses out-of-scope questions.</li>
-          <li><strong>Look Ahead:</strong> a 7-day forecast of each merchant's expected activity, so operators can see a deviation coming.</li>
-        </ul>
-        <div class="tags"><span>Python</span><span>Anomaly Detection</span><span>scikit-learn</span><span>Teamwork</span></div>
+        <ol class="feature-list">
+          <li><span class="f-num">01</span><div><strong>Incident Queue</strong><p>Merges related alerts into a short ranked list, so an outage across 15 merchants shows up as one incident instead of 15. Each incident names who should act, the first action to take, and whether it's recovering.</p></div></li>
+          <li><span class="f-num">02</span><div><strong>Network Root Cause</strong><p>Detects when many merchants fail at once, points to the shared cause, such as the e-commerce channel or an acquiring bank, and writes a short brief for the bank.</p></div></li>
+          <li><span class="f-num">03</span><div><strong>Ask the Dashboard</strong><p>An on-premise question box in French, English or Darija. It answers only from the platform's computed data, cites its evidence and refuses out-of-scope questions.</p></div></li>
+          <li><span class="f-num">04</span><div><strong>Look Ahead</strong><p>A 7-day forecast of each merchant's expected activity, so operators can see a deviation coming.</p></div></li>
+        </ol>
       </article>
 
-      <article class="project featured" data-cat="ml">
-        <div class="project-head"><span class="project-badge">Machine Learning</span></div>
+      <article class="project" data-cat="ml">
+        <div class="project-top"><span class="project-cat">Machine Learning</span><span class="project-num">02</span></div>
         <h3>Mortality Prediction from Climate Data</h3>
         <p>A predictive model that estimates mortality from climate variables.</p>
         <ul>
@@ -196,76 +186,95 @@
           <li>Compared LightGBM, XGBoost, CatBoost and logistic regression</li>
           <li>Cross-validation, hyperparameter tuning, stacking and blending</li>
         </ul>
-        <div class="tags"><span>LightGBM</span><span>XGBoost</span><span>CatBoost</span><span>PCA</span><span>Ensembles</span></div>
+        <div class="project-foot">
+          <div class="tags"><span>LightGBM</span><span>XGBoost</span><span>CatBoost</span><span>PCA</span><span>Ensembles</span></div>
+        </div>
       </article>
 
       <article class="project" data-cat="ml">
-        <div class="project-head"><span class="project-badge">NLP</span></div>
+        <div class="project-top"><span class="project-cat">NLP</span><span class="project-num">03</span></div>
         <h3>Text Analysis: Natural Language Processing</h3>
         <p>Preprocessing raw text data, then extracting the relevant information and recurring patterns from it.</p>
         <ul>
           <li>Tokenisation, normalisation and cleaning pipeline</li>
           <li>Pattern and keyword extraction from unstructured text</li>
         </ul>
-        <div class="tags"><span>Python</span><span>NLP</span><span>Text Mining</span></div>
+        <div class="project-foot">
+          <div class="tags"><span>Python</span><span>NLP</span><span>Text Mining</span></div>
+        </div>
       </article>
 
       <article class="project" data-cat="opt">
-        <div class="project-head"><span class="project-badge">Group project</span></div>
+        <div class="project-top"><span class="project-cat">Optimization · Group project</span><span class="project-num">04</span></div>
         <h3>AI-Powered Nurse Scheduling System</h3>
         <p>An optimization system that automates hospital shift planning. It respects legal rest limits and ward coverage and balances staff preferences.</p>
         <ul>
           <li>Modelled the assignment of shifts as a constraint problem (CSP) and with linear programming</li>
           <li>Solved and improved schedules with Tabu Search, Simulated Annealing and A* Search</li>
         </ul>
-        <div class="tags"><span>Python</span><span>CSP</span><span>Linear Programming</span><span>Tabu Search</span><span>Simulated Annealing</span></div>
+        <div class="project-foot">
+          <div class="tags"><span>Python</span><span>CSP</span><span>Linear Programming</span><span>Tabu Search</span></div>
+        </div>
       </article>
 
-      <a class="project" data-cat="opt" href="https://ninou10.github.io/linkedin-queens-solver/" target="_blank" rel="noopener">
-        <div class="project-head"><span class="project-badge">Live demo</span><span class="project-link">Open ↗</span></div>
+      <article class="project" data-cat="opt">
+        <div class="project-top"><span class="project-cat">Optimization</span><span class="project-num">05</span></div>
         <h3>AI Solver for LinkedIn "Queens" Puzzle</h3>
         <p>An automated solver for the daily Queens puzzle. It models the region and adjacency constraints and finds a valid board instantly.</p>
         <ul>
           <li>Backtracking search combined with constraint propagation</li>
           <li>State-space representation of the board and its regions</li>
         </ul>
-        <div class="tags"><span>Python</span><span>Backtracking</span><span>Constraint Propagation</span></div>
-      </a>
+        <div class="project-foot">
+          <div class="tags"><span>Python</span><span>Backtracking</span><span>Constraint Propagation</span></div>
+          <a class="project-btn" href="https://ninou10.github.io/linkedin-queens-solver/" target="_blank" rel="noopener">Live demo <span>→</span></a>
+        </div>
+      </article>
 
-      <a class="project" data-cat="web" href="https://ensia-ai.github.io/STX/frontend/pages/landing.html" target="_blank" rel="noopener">
-        <div class="project-head"><span class="project-badge">Group project</span><span class="project-link">Open ↗</span></div>
+      <article class="project" data-cat="web">
+        <div class="project-top"><span class="project-cat">Web · Group project</span><span class="project-num">06</span></div>
         <h3>Driving School Management Platform</h3>
         <p>A full-stack web portal that digitises a driving school's administration: student driving hours, instructor schedules and exam workflows.</p>
         <ul>
           <li>Relational database design for students, instructors, sessions and exams</li>
           <li>Role-based pages for administration and students</li>
         </ul>
-        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span></div>
-      </a>
+        <div class="project-foot">
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span></div>
+          <a class="project-btn" href="https://ensia-ai.github.io/STX/frontend/pages/landing.html" target="_blank" rel="noopener">Live site <span>→</span></a>
+        </div>
+      </article>
 
       <article class="project" data-cat="web">
-        <div class="project-head"><span class="project-badge">Automation</span></div>
+        <div class="project-top"><span class="project-cat">Automation</span><span class="project-num">07</span></div>
         <h3>Automated AI Order &amp; Workflow Agent</h3>
         <p>An autonomous pipeline that turns unstructured customer order messages into validated data. It logs each order to Google Sheets and sends an email confirmation.</p>
         <ul>
           <li>AI information extractor that maps free text to a structured JSON schema</li>
           <li>Webhook trigger → Sheets API → Gmail OAuth2, with no manual step</li>
         </ul>
-        <div class="tags"><span>n8n</span><span>LLM Extraction</span><span>Google Sheets API</span><span>Gmail API</span><span>Webhooks</span></div>
+        <div class="project-foot">
+          <div class="tags"><span>n8n</span><span>LLM Extraction</span><span>Sheets API</span><span>Gmail API</span></div>
+        </div>
       </article>
 
-      <a class="project" data-cat="web" href="https://ninou10.github.io/QRGenerator/" target="_blank" rel="noopener">
-        <div class="project-head"><span class="project-badge">Live demo</span><span class="project-link">Open ↗</span></div>
+      <article class="project" data-cat="web">
+        <div class="project-top"><span class="project-cat">Web</span><span class="project-num">08</span></div>
         <h3>Dynamic URL QR Code Generator</h3>
         <p>A client-side web tool that turns URLs and text into high-resolution QR codes you can download instantly, with no server round-trip.</p>
-        <div class="tags"><span>JavaScript</span><span>Vite</span><span>HTML/CSS</span></div>
-      </a>
+        <div class="project-foot">
+          <div class="tags"><span>JavaScript</span><span>Vite</span><span>HTML/CSS</span></div>
+          <a class="project-btn" href="https://ninou10.github.io/QRGenerator/" target="_blank" rel="noopener">Live demo <span>→</span></a>
+        </div>
+      </article>
 
       <article class="project" data-cat="web">
-        <div class="project-head"><span class="project-badge">Coursework</span></div>
+        <div class="project-top"><span class="project-cat">Mobile · Coursework</span><span class="project-num">09</span></div>
         <h3>Flutter Mobile App</h3>
-        <p>Mobile development coursework at ENSIA: a login app with form validation, an asynchronous loading indicator, login history and local relational storage, connected to a Python Flask news API.</p>
-        <div class="tags"><span>Flutter</span><span>Dart</span><span>sqflite</span><span>Flask</span><span>REST</span></div>
+        <p>A login app with form validation, an asynchronous loading indicator, login history and local relational storage, connected to a Python Flask news API.</p>
+        <div class="project-foot">
+          <div class="tags"><span>Flutter</span><span>Dart</span><span>sqflite</span><span>Flask</span></div>
+        </div>
       </article>
 
     </div>

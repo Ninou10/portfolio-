@@ -74,7 +74,7 @@ const spy = new IntersectionObserver(entries => {
 }, {rootMargin: '-45% 0px -50% 0px'});
 sections.forEach(s => spy.observe(s));
 
-// ---------- project filter ----------
+// ---------- project filter (cards pop back in one after another) ----------
 const projectList = document.querySelector('.project-list');
 const projects = [...document.querySelectorAll('.project')];
 document.querySelectorAll('.filter').forEach(btn => {
@@ -82,10 +82,21 @@ document.querySelectorAll('.filter').forEach(btn => {
     document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     const f = btn.dataset.filter;
-    projects.forEach(card => card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f));
+    let n = 0;
+    projects.forEach(card => {
+      const show = f === 'all' || card.dataset.cat === f;
+      card.classList.toggle('hidden', !show);
+      card.classList.remove('pop');
+      if (show){
+        void card.offsetWidth;                       // restart the animation
+        card.style.animationDelay = (n++ * 70) + 'ms';
+        card.classList.add('pop');
+      }
+    });
     measure3d(); update3d();
   });
 });
+projects.forEach(c => c.addEventListener('animationend', () => c.classList.remove('pop')));
 
 // ---------- 3D scroll effect on project cards ----------
 // Cards lie back as they rise from the bottom of the screen, sit flat in the
@@ -113,20 +124,19 @@ function update3d(){
   ticking = false;
   const vh = window.innerHeight, sy = window.scrollY;
   const small = window.innerWidth < 640;
-  const maxX = small ? 18 : 26, maxY = small ? 0 : 10, maxZ = small ? 80 : 160;
+  const maxX = small ? 16 : 22, maxY = small ? 0 : 8, maxZ = small ? 70 : 130;
   for (const {el, top, h, side} of layout){
     const center = top + h / 2 - sy;
-    if (center < -h || center > vh + h){ continue; }
+    if (center < -h || center > vh + h) continue;
     // p: -1 (card above viewport centre) … 0 (centred) … +1 (card below)
     let p = (center - vh / 2) / (vh / 2 + h / 2);
     p = Math.max(-1, Math.min(1, p));
-    // flat zone in the middle, then ease into the tilt
-    const a = Math.max(0, Math.abs(p) - 0.2) / 0.8;
+    const a = Math.max(0, Math.abs(p) - 0.25) / 0.75;   // flat zone in the middle
     const e = Math.sign(p) * a * a;
     el.style.setProperty('--rx', (e * maxX).toFixed(2) + 'deg');
     el.style.setProperty('--ry', (side * Math.abs(e) * maxY).toFixed(2) + 'deg');
     el.style.setProperty('--tz', (-Math.abs(e) * maxZ).toFixed(1) + 'px');
-    el.style.opacity = (1 - a * 0.55).toFixed(3);
+    el.style.opacity = (1 - a * 0.5).toFixed(3);
   }
 }
 function request3d(){ if (!ticking){ ticking = true; requestAnimationFrame(update3d); } }
@@ -138,14 +148,56 @@ if (!reduceMotion){
   new ResizeObserver(() => { measure3d(); request3d(); }).observe(projectList);
 }
 
-// ---------- reveal on scroll (everything except project cards) ----------
-const revealTargets = document.querySelectorAll('section h2, .skill-row, .cert, .timeline > li, .stat, .profile-col');
+// ---------- mouse tilt + spotlight on project cards (mouse/trackpad only) ----------
+if (!reduceMotion && window.matchMedia('(hover: hover)').matches){
+  projects.forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      const max = card.classList.contains('wide') ? 2.5 : 6;
+      card.style.setProperty('--hy', ((x - 0.5) * 2 * max).toFixed(2) + 'deg');
+      card.style.setProperty('--hx', (-(y - 0.5) * 2 * max).toFixed(2) + 'deg');
+      card.style.setProperty('--px', (x * 100).toFixed(1) + '%');
+      card.style.setProperty('--py', (y * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.setProperty('--hx', '0deg');
+      card.style.setProperty('--hy', '0deg');
+    });
+  });
+}
+
+// ---------- reveal on scroll, staggered within each group ----------
+document.querySelectorAll('.skill-box .tags').forEach(t =>
+  [...t.children].forEach((s, i) => s.style.setProperty('--i', i)));
+const revealTargets = document.querySelectorAll('section h2, .skill-box, .cert, .timeline > li, .stat, .profile-col');
+revealTargets.forEach(el => {
+  const siblings = [...el.parentElement.children].filter(c => c.matches('.skill-box, .cert, .stat, .profile-col'));
+  const i = siblings.indexOf(el);
+  if (i > 0) el.style.setProperty('--d', Math.min(i % 4, 3) * 90 + 'ms');
+});
 const revealer = new IntersectionObserver(entries => {
   entries.forEach(e => {
-    if (e.isIntersecting){ e.target.classList.add('visible'); revealer.unobserve(e.target); }
+    if (e.isIntersecting){
+      e.target.classList.add('visible');
+      revealer.unobserve(e.target);
+      if (e.target.classList.contains('stat')) countUp(e.target.querySelector('dt'));
+    }
   });
 }, {threshold: 0.1});
 revealTargets.forEach(el => { el.classList.add('reveal'); revealer.observe(el); });
+
+// ---------- count-up numbers in the hero boxes ("18/20", "Top 10%", "2nd") ----------
+function countUp(el){
+  const m = el.textContent.match(/^(\D*)(\d+)(.*)$/);
+  if (!m || reduceMotion) return;
+  const [, pre, num, post] = m, target = +num, dur = 1100, t0 = performance.now();
+  (function tick(t){
+    const k = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
+    el.textContent = pre + Math.round(target * eased) + post;
+    if (k < 1) requestAnimationFrame(tick);
+  })(t0);
+}
 
 // ---------- footer year ----------
 document.getElementById('year').textContent = new Date().getFullYear();
